@@ -1,0 +1,48 @@
+[google_sheet]
+# Use either spreadsheet_id + worksheet_gid for a published/readable sheet,
+# or csv_url for an explicit Google Sheets CSV export URL.
+spreadsheet_id = ""
+worksheet_gid = "0"
+csv_url = ""
+# Keep false for normal operation. Set true only if the local Python certificate
+# store cannot verify Google Sheets during a controlled export.
+insecure_skip_tls_verify = false
+
+[google_sheet.columns]
+node_id = "Node ID"
+ingest_date = "Ingest Date"
+expected_originals = "Original Files"
+type = "Type"
+compass_link = "Compass Link"
+notes = "Notes"
+
+[export]
+compass_base_url = "https://compass.fivecolleges.edu"
+timeout_seconds = 30
+include_private_prefix_sweep = true
+include_node_page_sources = true
+insecure_skip_tls_verify = false
+system_files_bucket = "compass-prod-i2-files"
+system_files_prefix = "s3fs-public/"
+system_files_private_prefix = "s3fs-private/"
+private_sweep_bucket = "compass-prod-i2-files"
+private_sweep_prefix = "s3fs-private/"
+
+[output]
+root_dir = "exports/compass-export-service"
+run_name_template = "compass-export-{date}"
+log_file = "{run_name}.log"
+inventory_csv = "{run_name}-inventory.csv"
+inventory_json = "{run_name}-inventory.json"
+download_dir = "{run_name}-files"
+
+[tarball]
+enabled = false
+name_template = "{run_name}.tar.gz"
+include_inventory = true
+include_logs = true
+
+[aws]
+region = "us-east-1"
+access_key_id_env = "AWS_ACCESS_KEY_ID"
+secret_access_key_env = "AWS_SECRET_ACCESS_KEY"

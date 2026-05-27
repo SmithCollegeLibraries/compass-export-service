@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.log
+config.toml
+*.egg-info/
+logs/
+exports/
+*.tar
+*.tar.gz
+*.zip
